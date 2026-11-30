@@ -1,8 +1,12 @@
 # <sub>Console</sub> TenderPipeline
 
+**Project date** · August 2025
+
 **Mock demo** by AbdulRafay Moeen.
 
 Explore a tender management dashboard with sample opportunities, a pipeline view, a deadline calendar, and analytics screens.
+
+![TenderPipeline strategic dashboard](docs/screenshot.png)
 
 ## Run locally
 
@@ -13,7 +17,7 @@ npm ci
 npm start
 ```
 
-Open [the dashboard](http://127.0.0.1:3000/). It opens directly with sample data. The optional [demo sign-in](http://127.0.0.1:3000/login) uses `demo@example.test` and `test`.
+Open [the dashboard](http://127.0.0.1:3000/). It opens directly in demo mode. Use the sidebar to browse sample opportunities, follow tenders through the pipeline, or check the deadline calendar. The optional [demo sign-in](http://127.0.0.1:3000/login) uses `demo@example.test` and `test`.
 
 The local server provides mock responses. AI, document processing, web scraping, and external account connections appear as interface concepts. The project dependencies include the fonts and icons required to render the interface.
 
