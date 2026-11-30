@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console TenderPipeline</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/modules.css">
+    
+    <link rel="stylesheet" href="/vendor/inter/latin-300.css">
+    <link rel="stylesheet" href="/vendor/inter/latin-400.css">
+    <link rel="stylesheet" href="/vendor/inter/latin-500.css">
+    <link rel="stylesheet" href="/vendor/inter/latin-600.css">
+    <link rel="stylesheet" href="/vendor/inter/latin-700.css">
+    <link rel="stylesheet" href="/vendor/playfair/latin-400.css">
+    <link rel="stylesheet" href="/vendor/playfair/latin-600.css">
+    <link rel="stylesheet" href="/vendor/playfair/latin-700.css">
+</head>
+<body>
+    <!-- Application Loading Screen -->
+    <div id="app-loading" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14,2 14,8 20,8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10,9 9,9 8,9"/>
+                    </svg>
+                </div>
+                <h1><small>Console</small> TenderPipeline</h1>
+            </div>
+            <div class="loading-spinner"></div>
+            <p id="loading-message">Initializing intelligent tender management system...</p>
+            <div class="loading-progress">
+                <div class="progress-bar" id="loading-progress-bar"></div>
+            </div>
+            <div class="loading-steps" id="loading-steps">
+                <div class="step active" id="step-core">Core Systems</div>
+                <div class="step" id="step-ai">AI Services</div>
+                <div class="step" id="step-modules">Modules</div>
+                <div class="step" id="step-ui">Interface</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Main Application Layout -->
+    <div id="app-container" class="app-container">
+        <!-- Top Navigation Bar -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="app-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14,2 14,8 20,8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10,9 9,9 8,9"/>
+                    </svg>
+                    <span class="app-title"><small>Console</small> TenderPipeline</span>
+                </div>
+                
+                <!-- Live KPI Summary -->
+                <div class="header-kpis">
+                    <div class="header-kpi-item">
+                        <span class="header-kpi-label">Active</span>
+                        <span class="header-kpi-value" id="header-active-count">0</span>
+                    </div>
+                    <div class="header-kpi-item">
+                        <span class="header-kpi-label">This Week</span>
+                        <span class="header-kpi-value" id="header-week-count">0</span>
+                    </div>
+                    <div class="header-kpi-item">
+                        <span class="header-kpi-label">Pipeline</span>
+                        <span class="header-kpi-value" id="header-pipeline-value">£0</span>
+                    </div>
+                    <div class="header-kpi-item urgent">
+                        <span class="header-kpi-label">Urgent</span>
+                        <span class="header-kpi-value" id="header-urgent-count">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-center">
+                <!-- Global Search -->
+                <div class="global-search">
+                    <input type="search" id="global-search" placeholder="Search tenders, companies, documents..." class="search-input">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <!-- Quick Actions -->
+                <div class="header-actions">
+                    <button class="action-btn" id="ai-assistant-btn" title="AI Assistant">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </button>
+                    <button class="action-btn" id="notifications-btn" title="Notifications">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="notification-badge" id="notification-badge">0</span>
+                    </button>
+                    <button class="action-btn" id="settings-btn" title="Settings">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 1v6m0 6v6"/>
+                            <path d="m15.14 7.14-4.28 4.28"/>
+                            <path d="m9.86 16.86 4.28-4.28"/>
+                        </svg>
+                    </button>
+                    <button class="action-btn" id="theme-toggle-btn" title="Toggle Dark Mode">
+                        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/>
+                            <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                        </svg>
+                        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- User Profile -->
+                <div class="user-profile" id="user-profile">
+                    <div class="profile-avatar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="profile-info">
+                        <span class="profile-name">Professional User</span>
+                        <span class="profile-role">Tender Manager</span>
+                    </div>
+                    <div class="profile-dropdown-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6,9 12,15 18,9"/>
+                        </svg>
+                    </div>
+
+                    <!-- User Profile Dropdown -->
+                    <div class="user-dropdown" id="user-dropdown">
+                        <div class="dropdown-header">
+                            <div class="dropdown-avatar">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                            </div>
+                            <div class="dropdown-user-info">
+                                <div class="dropdown-name">Professional User</div>
+                                <div class="dropdown-email">user@example.test</div>
+                            </div>
+                        </div>
+                        
+                        <div class="dropdown-menu">
+                            <a href="#profile" class="dropdown-item" data-page="profile">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                <span>My Profile</span>
+                            </a>
+                            
+                            <a href="#settings" class="dropdown-item" data-page="settings">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M12 1v6m0 6v6"/>
+                                    <path d="m15.14 7.14-4.28 4.28"/>
+                                    <path d="m9.86 16.86 4.28-4.28"/>
+                                </svg>
+                                <span>Settings</span>
+                            </a>
+                            
+                            <a href="#notifications" class="dropdown-item" data-page="notifications">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                                </svg>
+                                <span>Notifications</span>
+                                <div class="notification-count">3</div>
+                            </a>
+                            
+                            <div class="dropdown-divider"></div>
+                            
+                            <a href="#help" class="dropdown-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                    <path d="M12 17h.01"/>
+                                </svg>
+                                <span>Help & Support</span>
+                            </a>
+                            
+                            <button class="dropdown-item danger" id="sign-out-btn" hidden>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16,17 21,12 16,7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                <span>Sign Out</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Layout Container -->
+        <div class="main-layout">
+            <!-- Left Sidebar Navigation -->
+            <aside class="sidebar left-sidebar" id="left-sidebar">
+                <div class="sidebar-header">
+                    <h3>Navigation</h3>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <div class="nav-section-title">Main</div>
+                        <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"/>
+                                <rect x="14" y="3" width="7" height="7"/>
+                                <rect x="14" y="14" width="7" height="7"/>
+                                <rect x="3" y="14" width="7" height="7"/>
+                            </svg>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="#tenders" class="nav-item" data-page="tenders">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                            <span>All Tenders</span>
+                        </a>
+                        <a href="#pipeline" class="nav-item" data-page="pipeline">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+                            </svg>
+                            <span>Pipeline</span>
+                        </a>
+                        <a href="#calendar" class="nav-item" data-page="calendar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                            <span>Calendar</span>
+                        </a>
+                    </div>
+
+                    <div class="nav-section">
+                        <div class="nav-section-title">Intelligence</div>
+                        <a href="#analytics" class="nav-item" data-page="analytics">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="20" x2="18" y2="10"/>
+                                <line x1="12" y1="20" x2="12" y2="4"/>
+                                <line x1="6" y1="20" x2="6" y2="14"/>
+                            </svg>
+                            <span>Analytics</span>
+                        </a>
+                        <a href="#market-intel" class="nav-item" data-page="market-intel">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                            <span>Market Intelligence</span>
+                        </a>
+                        <a href="#ai-insights" class="nav-item" data-page="ai-insights">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                            <span>AI Insights</span>
+                        </a>
+                    </div>
+
+                    <div class="nav-section">
+                        <div class="nav-section-title">Tools</div>
+                        <a href="#document-parser" class="nav-item" data-page="document-parser">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                            </svg>
+                            <span>Document Parser</span>
+                        </a>
+                        <a href="#web-scraper" class="nav-item" data-page="web-scraper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="2" y1="12" x2="22" y2="12"/>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                            <span>Web Scraper</span>
+                        </a>
+                        <a href="#company-profile" class="nav-item" data-page="company-profile">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            <span>Company Profile</span>
+                        </a>
+                    </div>
+
+                    <div class="nav-section">
+                        <div class="nav-section-title">Account</div>
+                        <a href="#profile" class="nav-item" data-page="profile">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            <span>User Profile</span>
+                        </a>
+                        <a href="#settings" class="nav-item" data-page="settings">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M12 1v6m0 6v6"/>
+                                <path d="m15.14 7.14-4.28 4.28"/>
+                                <path d="m9.86 16.86 4.28-4.28"/>
+                            </svg>
+                            <span>Settings</span>
+                        </a>
+                        <a href="#notifications" class="nav-item" data-page="notifications">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                            </svg>
+                            <span>Notifications</span>
+                        </a>
+                    </div>
+                </nav>
+
+                <!-- Quick Stats in Sidebar -->
+                <div class="sidebar-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-feather="zap"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="sidebar-urgent">0</div>
+                            <div class="stat-label">Urgent Actions</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-feather="bar-chart-2"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="sidebar-winrate">0%</div>
+                            <div class="stat-label">Win Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-content" id="main-content">
+                <!-- Dashboard Page (Default) -->
+                <div class="page active" id="page-dashboard">
+                    <div class="page-header">
+                        <h1>Strategic Dashboard</h1>
+                        <div class="page-actions">
+                            <button class="btn secondary" id="export-dashboard">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7,10 12,15 17,10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                Export
+                            </button>
+                            <button class="btn primary" id="refresh-dashboard">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23,4 23,10 17,10"/>
+                                    <polyline points="1,20 1,14 7,14"/>
+                                    <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+                                </svg>
+                                Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Key Performance Indicators -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card primary">
+                            <div class="kpi-header">
+                                <h3>Pipeline Value</h3>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"/>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <div class="kpi-value" id="kpi-pipeline-value">£0</div>
+                            <div class="kpi-change positive">
+                                <span>+12.5%</span>
+                                <small>vs last month</small>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card success">
+                            <div class="kpi-header">
+                                <h3>Win Rate</h3>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <div class="kpi-value" id="kpi-win-rate">0%</div>
+                            <div class="kpi-change positive">
+                                <span>+3.2%</span>
+                                <small>vs last quarter</small>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card warning">
+                            <div class="kpi-header">
+                                <h3>Active Tenders</h3>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                </svg>
+                            </div>
+                            <div class="kpi-value" id="kpi-active-tenders">0</div>
+                            <div class="kpi-change neutral">
+                                <span>5 due this week</span>
+                                <small>requires attention</small>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card info">
+                            <div class="kpi-header">
+                                <h3>Avg Deal Size</h3>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="20" x2="18" y2="10"/>
+                                    <line x1="12" y1="20" x2="12" y2="4"/>
+                                    <line x1="6" y1="20" x2="6" y2="14"/>
+                                </svg>
+                            </div>
+                            <div class="kpi-value" id="kpi-avg-deal">£0</div>
+                            <div class="kpi-change positive">
+                                <span>+18.7%</span>
+                                <small>vs last month</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts and Analytics -->
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>Pipeline Progression</h3>
+                                <div class="card-actions">
+                                    <select class="period-select">
+                                        <option value="week">This Week</option>
+                                        <option value="month" selected>This Month</option>
+                                        <option value="quarter">This Quarter</option>
+                                        <option value="year">This Year</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="pipeline-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>Tender Stages</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="stages-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card full-width">
+                            <div class="card-header">
+                                <h3>Recent Activity</h3>
+                                <button class="btn-link">View All</button>
+                            </div>
+                            <div class="activity-list" id="recent-activity">
+                                <!-- Activity items will be populated here -->
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>Upcoming Deadlines</h3>
+                            </div>
+                            <div class="deadline-list" id="upcoming-deadlines">
+                                <!-- Deadline items will be populated here -->
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>AI Recommendations</h3>
+                            </div>
+                            <div class="recommendations-list" id="ai-recommendations">
+                                <!-- AI recommendations will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tender Management Page -->
+                <div class="page" id="page-tenders">
+                    <div class="page-header">
+                        <h1>All Tenders</h1>
+                        <div class="page-actions">
+                            <button class="btn secondary" id="export-tenders-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7,10 12,15 17,10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                Export
+                            </button>
+                            <button class="btn primary" id="add-tender-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Add Tender
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filters Bar -->
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <label>Stage</label>
+                            <select class="filter-select" id="tender-stage-filter">
+                                <option value="">All Stages</option>
+                                <option value="new">New</option>
+                                <option value="reviewing">Reviewing</option>
+                                <option value="bidding">Bidding</option>
+                                <option value="submitted">Submitted</option>
+                                <option value="awarded">Awarded</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Sector</label>
+                            <select class="filter-select" id="tender-sector-filter">
+                                <option value="">All Sectors</option>
+                                <option value="construction">Construction</option>
+                                <option value="technology">Technology</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="education">Education</option>
+                                <option value="transport">Transport</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Value Range</label>
+                            <input type="number" placeholder="Min £" class="filter-input" id="value-min">
+                            <input type="number" placeholder="Max £" class="filter-input" id="value-max">
+                        </div>
+                        <div class="filter-group">
+                            <label>Deadline</label>
+                            <input type="date" class="filter-input" id="deadline-from">
+                            <input type="date" class="filter-input" id="deadline-to">
+                        </div>
+                        <button class="btn secondary" id="clear-filters">Clear All</button>
+                    </div>
+
+                    <!-- Tender Table -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <div class="table-info">
+                                <span id="tender-count">No tenders found</span>
+                            </div>
+                            <div class="table-controls">
+                                <div class="view-toggle">
+                                    <button class="toggle-btn active" data-view="table">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="3" width="7" height="7"/>
+                                            <rect x="14" y="3" width="7" height="7"/>
+                                            <rect x="14" y="14" width="7" height="7"/>
+                                            <rect x="3" y="14" width="7" height="7"/>
+                                        </svg>
+                                    </button>
+                                    <button class="toggle-btn" data-view="list">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="8" y1="6" x2="21" y2="6"/>
+                                            <line x1="8" y1="12" x2="21" y2="12"/>
+                                            <line x1="8" y1="18" x2="21" y2="18"/>
+                                            <line x1="3" y1="6" x2="3.01" y2="6"/>
+                                            <line x1="3" y1="12" x2="3.01" y2="12"/>
+                                            <line x1="3" y1="18" x2="3.01" y2="18"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div class="empty-state" id="tenders-empty-state">
+                            <div class="empty-state-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10,9 9,9 8,9"/>
+                                </svg>
+                            </div>
+                            <h3>No tenders yet</h3>
+                            <p>Start building your tender pipeline by adding your first tender opportunity.</p>
+                            <div class="empty-state-actions">
+                                <button class="btn primary" onclick="document.getElementById('add-tender-btn').click()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"/>
+                                        <line x1="5" y1="12" x2="19" y2="12"/>
+                                    </svg>
+                                    Add Your First Tender
+                                </button>
+                                <button class="btn secondary">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                        <polyline points="14,2 14,8 20,8"/>
+                                    </svg>
+                                    Import from File
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pipeline Management Page -->
+                <div class="page" id="page-pipeline">
+                    <div class="page-header">
+                        <h1>Pipeline Management</h1>
+                        <div class="page-actions">
+                            <button class="btn secondary" id="pipeline-settings">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M12 1v6m0 6v6"/>
+                                </svg>
+                                Configure
+                            </button>
+                            <button class="btn primary" id="add-pipeline-tender">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Add Tender
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pipeline Summary -->
+                    <div class="pipeline-summary">
+                        <div class="summary-card">
+                            <div class="summary-value">£0</div>
+                            <div class="summary-label">Total Pipeline Value</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-value">0</div>
+                            <div class="summary-label">Active Opportunities</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-value">0%</div>
+                            <div class="summary-label">Conversion Rate</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-value">0</div>
+                            <div class="summary-label">Days Avg. Cycle</div>
+                        </div>
+                    </div>
+
+                    <!-- Kanban Pipeline Board -->
+                    <div class="pipeline-board">
+                        <div class="pipeline-column" data-stage="leads">
+                            <div class="column-header">
+                                <h3>Leads & Discovery</h3>
+                                <span class="count">0</span>
+                            </div>
+                            <div class="column-content" id="leads-column">
+                                <div class="empty-column">
+                                    <div class="empty-icon"><i data-feather="search"></i></div>
+                                    <p>No leads yet</p>
+                                    <small>New opportunities will appear here</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pipeline-column" data-stage="reviewing">
+                            <div class="column-header">
+                                <h3>Under Review</h3>
+                                <span class="count">0</span>
+                            </div>
+                            <div class="column-content" id="reviewing-column">
+                                <div class="empty-column">
+                                    <div class="empty-icon"><i data-feather="clipboard"></i></div>
+                                    <p>No tenders reviewing</p>
+                                    <small>Tenders being analyzed will appear here</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pipeline-column" data-stage="bidding">
+                            <div class="column-header">
+                                <h3>Active Bidding</h3>
+                                <span class="count">0</span>
+                            </div>
+                            <div class="column-content" id="bidding-column">
+                                <div class="empty-column">
+                                    <div class="empty-icon"><i data-feather="edit"></i></div>
+                                    <p>No active bids</p>
+                                    <small>Tenders being bid on will appear here</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pipeline-column" data-stage="submitted">
+                            <div class="column-header">
+                                <h3>Submitted</h3>
+                                <span class="count">0</span>
+                            </div>
+                            <div class="column-content" id="submitted-column">
+                                <div class="empty-column">
+                                    <div class="empty-icon">📤</div>
+                                    <p>No submitted bids</p>
+                                    <small>Submitted bids awaiting results will appear here</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pipeline-column" data-stage="results">
+                            <div class="column-header">
+                                <h3>Results</h3>
+                                <span class="count">0</span>
+                            </div>
+                            <div class="column-content" id="results-column">
+                                <div class="empty-column">
+                                    <div class="empty-icon"><i data-feather="target"></i></div>
+                                    <p>No results yet</p>
+                                    <small>Won and lost bids will appear here</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pipeline Getting Started -->
+                    <div class="getting-started-card">
+                        <div class="getting-started-content">
+                            <h3>Ready to build your pipeline?</h3>
+                            <p>Start by adding tender opportunities and watch them flow through your customized pipeline stages.</p>
+                            <div class="getting-started-actions">
+                                <button class="btn primary">Add First Tender</button>
+                                <button class="btn secondary">Import Existing Data</button>
+                                <button class="btn-link">View Pipeline Guide</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar & Deadlines Page -->
+                <div class="page" id="page-calendar">
+                    <div class="page-header">
+                        <h1>Calendar & Deadlines</h1>
+                        <div class="page-actions">
+                            <div class="calendar-controls">
+                                <button class="btn secondary" id="calendar-today">Today</button>
+                                <button class="btn secondary" id="calendar-prev">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="15,18 9,12 15,6"/>
+                                    </svg>
+                                </button>
+                                <button class="btn secondary" id="calendar-next">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="9,18 15,12 9,6"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="view-selector">
+                                <button class="btn secondary active" data-view="month">Month</button>
+                                <button class="btn secondary" data-view="week">Week</button>
+                                <button class="btn secondary" data-view="agenda">Agenda</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Header -->
+                    <div class="calendar-header">
+                        <h2 id="calendar-title">August 2025</h2>
+                        <div class="calendar-legend">
+                            <div class="legend-item">
+                                <div class="legend-color deadline"></div>
+                                <span>Deadlines</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color milestone"></div>
+                                <span>Milestones</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color meeting"></div>
+                                <span>Meetings</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Grid -->
+                    <div class="calendar-container">
+                        <div class="calendar-grid" id="calendar-grid">
+                            <!-- Calendar Days Headers -->
+                            <div class="calendar-days-header">
+                                <div class="day-header">Mon</div>
+                                <div class="day-header">Tue</div>
+                                <div class="day-header">Wed</div>
+                                <div class="day-header">Thu</div>
+                                <div class="day-header">Fri</div>
+                                <div class="day-header">Sat</div>
+                                <div class="day-header">Sun</div>
+                            </div>
+
+                            <!-- Calendar Days Grid -->
+                            <div class="calendar-days" id="calendar-days">
+                                <!-- Days will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Empty State for Calendar -->
+                        <div class="calendar-empty-state" id="calendar-empty-state">
+                            <div class="empty-state-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="16" y1="2" x2="16" y2="6"/>
+                                    <line x1="8" y1="2" x2="8" y2="6"/>
+                                    <line x1="3" y1="10" x2="21" y2="10"/>
+                                </svg>
+                            </div>
+                            <h3>No upcoming events</h3>
+                            <p>Your calendar is clear! Add tender deadlines and milestones to stay organized.</p>
+                            <div class="empty-state-actions">
+                                <button class="btn primary">Add First Deadline</button>
+                                <button class="btn secondary">Import Calendar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Events Sidebar -->
+                    <div class="calendar-sidebar">
+                        <div class="sidebar-section">
+                            <h3>Upcoming This Week</h3>
+                            <div class="upcoming-events" id="upcoming-events">
+                                <div class="no-events">
+                                    <p>No events this week</p>
+                                    <small>Stay on top of your deadlines</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-section">
+                            <h3>Quick Add Event</h3>
+                            <div class="quick-event-form">
+                                <input type="text" placeholder="Event title..." class="form-input">
+                                <input type="date" class="form-input">
+                                <select class="form-input">
+                                    <option value="deadline">Deadline</option>
+                                    <option value="milestone">Milestone</option>
+                                    <option value="meeting">Meeting</option>
+                                </select>
+                                <button class="btn primary full-width">Add Event</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Page -->
+                <div class="page" id="page-analytics">
+                    <div class="page-header">
+                        <h1>Advanced Analytics</h1>
+                        <div class="page-actions">
+                            <div class="date-range-picker">
+                                <input type="date" class="form-input" id="analytics-from">
+                                <span>to</span>
+                                <input type="date" class="form-input" id="analytics-to">
+                            </div>
+                            <button class="btn secondary" id="analytics-export">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7,10 12,15 17,10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                Export Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Analytics KPIs -->
+                    <div class="analytics-kpis">
+                        <div class="analytics-kpi">
+                            <div class="kpi-icon"><i data-feather="dollar-sign"></i></div>
+                            <div class="kpi-content">
+                                <div class="kpi-value">£0</div>
+                                <div class="kpi-label">Revenue Generated</div>
+                                <div class="kpi-change neutral">
+                                    <span>No data yet</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analytics-kpi">
+                            <div class="kpi-icon"><i data-feather="target"></i></div>
+                            <div class="kpi-content">
+                                <div class="kpi-value">0%</div>
+                                <div class="kpi-label">Win Rate</div>
+                                <div class="kpi-change neutral">
+                                    <span>No bids yet</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analytics-kpi">
+                            <div class="kpi-icon"><i data-feather="clock"></i></div>
+                            <div class="kpi-content">
+                                <div class="kpi-value">0</div>
+                                <div class="kpi-label">Avg. Bid Time</div>
+                                <div class="kpi-change neutral">
+                                    <span>days</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analytics-kpi">
+                            <div class="kpi-icon"><i data-feather="bar-chart-2"></i></div>
+                            <div class="kpi-content">
+                                <div class="kpi-value">0</div>
+                                <div class="kpi-label">Opportunities</div>
+                                <div class="kpi-change neutral">
+                                    <span>this period</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="analytics-grid">
+                        <div class="analytics-card large">
+                            <div class="card-header">
+                                <h3>Performance Trends</h3>
+                                <div class="chart-filters">
+                                    <select class="form-input">
+                                        <option value="monthly">Monthly</option>
+                                        <option value="quarterly">Quarterly</option>
+                                        <option value="yearly">Yearly</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <div class="chart-placeholder">
+                                    <div class="chart-placeholder-icon"><i data-feather="trending-up"></i></div>
+                                    <p>Performance trends will appear here</p>
+                                    <small>Add tender data to see analytics</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analytics-card">
+                            <div class="card-header">
+                                <h3>Win/Loss Distribution</h3>
+                            </div>
+                            <div class="chart-container">
+                                <div class="chart-placeholder">
+                                    <div class="chart-placeholder-icon">🥧</div>
+                                    <p>Win/loss breakdown</p>
+                                    <small>Submit bids to see results</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analytics-card">
+                            <div class="card-header">
+                                <h3>Sector Performance</h3>
+                            </div>
+                            <div class="chart-container">
+                                <div class="chart-placeholder">
+                                    <div class="chart-placeholder-icon"><i data-feather="tool"></i></div>
+                                    <p>Performance by sector</p>
+                                    <small>Diversify to see insights</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analytics-card">
+                            <div class="card-header">
+                                <h3>Bid Value Analysis</h3>
+                            </div>
+                            <div class="chart-container">
+                                <div class="chart-placeholder">
+                                    <div class="chart-placeholder-icon">💵</div>
+                                    <p>Value distribution</p>
+                                    <small>Bid on tenders to analyze</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analytics-card full-width">
+                            <div class="card-header">
+                                <h3>Conversion Funnel</h3>
+                            </div>
+                            <div class="funnel-container">
+                                <div class="funnel-stage">
+                                    <div class="funnel-bar" style="width: 100%;">
+                                        <span class="funnel-label">Opportunities</span>
+                                        <span class="funnel-value">0</span>
+                                    </div>
+                                </div>
+                                <div class="funnel-stage">
+                                    <div class="funnel-bar" style="width: 0%;">
+                                        <span class="funnel-label">Reviewed</span>
+                                        <span class="funnel-value">0</span>
+                                    </div>
+                                </div>
+                                <div class="funnel-stage">
+                                    <div class="funnel-bar" style="width: 0%;">
+                                        <span class="funnel-label">Bids Submitted</span>
+                                        <span class="funnel-value">0</span>
+                                    </div>
+                                </div>
+                                <div class="funnel-stage">
+                                    <div class="funnel-bar" style="width: 0%;">
+                                        <span class="funnel-label">Won</span>
+                                        <span class="funnel-value">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Getting Started for Analytics -->
+                    <div class="analytics-getting-started">
+                        <h3>Ready to see your analytics?</h3>
+                        <p>Start by adding tender opportunities and tracking your bidding performance to unlock powerful insights.</p>
+                        <button class="btn primary">Add Your First Tender</button>
+                    </div>
+                </div>
+
+                <!-- Market Intelligence Page -->
+                <div class="page" id="page-market-intel">
+                    <div class="page-header">
+                        <h1>Market Intelligence</h1>
+                        <div class="page-actions">
+                            <button class="btn secondary" id="intel-settings">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M12 1v6m0 6v6"/>
+                                </svg>
+                                Configure Sources
+                            </button>
+                            <button class="btn primary" id="refresh-intel">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23,4 23,10 17,10"/>
+                                    <polyline points="1,20 1,14 7,14"/>
+                                    <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+                                </svg>
+                                Refresh Data
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Market Overview -->
+                    <div class="market-overview">
+                        <div class="overview-card">
+                            <div class="overview-icon"><i data-feather="globe"></i></div>
+                            <div class="overview-content">
+                                <h3>Market Size</h3>
+                                <div class="overview-value">Not Available</div>
+                                <div class="overview-trend">Configure data sources</div>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="overview-icon"><i data-feather="bar-chart-2"></i></div>
+                            <div class="overview-content">
+                                <h3>Active Competitors</h3>
+                                <div class="overview-value">0</div>
+                                <div class="overview-trend">Start monitoring</div>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="overview-icon"><i data-feather="trending-up"></i></div>
+                            <div class="overview-content">
+                                <h3>Growth Rate</h3>
+                                <div class="overview-value">N/A</div>
+                                <div class="overview-trend">Add historical data</div>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="overview-icon"><i data-feather="target"></i></div>
+                            <div class="overview-content">
+                                <h3>Opportunity Score</h3>
+                                <div class="overview-value">--</div>
+                                <div class="overview-trend">Analyze market</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Intelligence Sections -->
+                    <div class="intelligence-grid">
+                        <div class="intelligence-card">
+                            <div class="card-header">
+                                <h3>Competitive Landscape</h3>
+                                <button class="btn-link">Manage Competitors</button>
+                            </div>
+                            <div class="empty-intelligence">
+                                <div class="empty-icon"><i data-feather="home"></i></div>
+                                <p>No competitors tracked</p>
+                                <small>Add competitors to analyze market positioning</small>
+                                <button class="btn primary small">Add Competitor</button>
+                            </div>
+                        </div>
+
+                        <div class="intelligence-card">
+                            <div class="card-header">
+                                <h3>Market Trends</h3>
+                                <button class="btn-link">View All Trends</button>
+                            </div>
+                            <div class="empty-intelligence">
+                                <div class="empty-icon"><i data-feather="bar-chart-2"></i></div>
+                                <p>No trend data available</p>
+                                <small>Connect data sources to track market trends</small>
+                                <button class="btn primary small">Configure Sources</button>
+                            </div>
+                        </div>
+
+                        <div class="intelligence-card">
+                            <div class="card-header">
+                                <h3>Tender Alerts</h3>
+                                <button class="btn-link">Manage Alerts</button>
+                            </div>
+                            <div class="empty-intelligence">
+                                <div class="empty-icon"><i data-feather="bell"></i></div>
+                                <p>No active alerts</p>
+                                <small>Set up alerts for new tender opportunities</small>
+                                <button class="btn primary small">Create Alert</button>
+                            </div>
+                        </div>
+
+                        <div class="intelligence-card full-width">
+                            <div class="card-header">
+                                <h3>Industry Intelligence Feed</h3>
+                                <button class="btn-link">Customize Feed</button>
+                            </div>
+                            <div class="empty-intelligence">
+                                <div class="empty-icon"><i data-feather="file-text"></i></div>
+                                <p>Your intelligence feed will appear here</p>
+                                <small>Stay informed with real-time market insights and news</small>
+                                <button class="btn primary small">Setup Intelligence Feed</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Insights Page -->
+                <div class="page" id="page-ai-insights">
+                    <div class="page-header">
+                        <h1>AI Insights</h1>
+                        <div class="page-actions">
+                            <div class="ai-model-selector">
+                                <label>AI Model:</label>
+                                <select class="form-input" id="ai-model-select">
+                                    <option value="gpt-4">GPT-4</option>
+                                    <option value="claude">Claude</option>
+                                    <option value="groq">Groq</option>
+                                </select>
+                            </div>
+                            <button class="btn primary" id="generate-insights">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                Generate Insights
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AI Insights Grid -->
+                    <div class="ai-insights-grid">
+                        <div class="ai-insight-card priority">
+                            <div class="insight-header">
+                                <div class="insight-type"><i data-feather="target"></i> Strategic Recommendations</div>
+                                <div class="insight-confidence">Ready to analyze</div>
+                            </div>
+                            <div class="insight-content">
+                                <div class="empty-insight">
+                                    <p>AI-powered strategic recommendations will appear here</p>
+                                    <small>Add tender data to get personalized recommendations</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ai-insight-card">
+                            <div class="insight-header">
+                                <div class="insight-type"><i data-feather="bar-chart-2"></i> Performance Predictions</div>
+                                <div class="insight-confidence">Needs data</div>
+                            </div>
+                            <div class="insight-content">
+                                <div class="empty-insight">
+                                    <p>Bid success predictions and performance forecasts</p>
+                                    <small>Submit bids to enable predictive analytics</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ai-insight-card">
+                            <div class="insight-header">
+                                <div class="insight-type"><i data-feather="search"></i> Risk Analysis</div>
+                                <div class="insight-confidence">Ready</div>
+                            </div>
+                            <div class="insight-content">
+                                <div class="empty-insight">
+                                    <p>AI-identified risks and mitigation strategies</p>
+                                    <small>Upload tender documents for risk analysis</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ai-insight-card">
+                            <div class="insight-header">
+                                <div class="insight-type"><i data-feather="zap"></i> Opportunity Identification</div>
+                                <div class="insight-confidence">Learning</div>
+                            </div>
+                            <div class="insight-content">
+                                <div class="empty-insight">
+                                    <p>New opportunities and market gaps identified by AI</p>
+                                    <small>System will learn from your bidding patterns</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ai-insight-card full-width">
+                            <div class="insight-header">
+                                <div class="insight-type"><i data-feather="cpu"></i> AI Learning Progress</div>
+                                <div class="insight-confidence">Initializing</div>
+                            </div>
+                            <div class="insight-content">
+                                <div class="learning-progress">
+                                    <div class="progress-item">
+                                        <span>Bid Pattern Recognition</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 0%"></div>
+                                        </div>
+                                        <span>0%</span>
+                                    </div>
+                                    <div class="progress-item">
+                                        <span>Success Factor Analysis</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 0%"></div>
+                                        </div>
+                                        <span>0%</span>
+                                    </div>
+                                    <div class="progress-item">
+                                        <span>Market Trend Prediction</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 0%"></div>
+                                        </div>
+                                        <span>0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Getting Started -->
+                    <div class="ai-getting-started">
+                        <h3>Unlock AI-Powered Insights</h3>
+                        <p>Start by adding tender data and the AI will learn from your patterns to provide personalized insights and recommendations.</p>
+                        <div class="ai-features">
+                            <div class="feature-item">
+                                <div class="feature-icon"><i data-feather="target"></i></div>
+                                <div>
+                                    <strong>Smart Recommendations</strong>
+                                    <small>Get AI-powered bidding strategies</small>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon"><i data-feather="trending-up"></i></div>
+                                <div>
+                                    <strong>Predictive Analytics</strong>
+                                    <small>Forecast bid success probability</small>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon"><i data-feather="alert-triangle"></i></div>
+                                <div>
+                                    <strong>Risk Assessment</strong>
+                                    <small>Identify potential issues early</small>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn primary large">Start Building Your AI Profile</button>
+                    </div>
+                </div>
+
+                <!-- Document Parser Page -->
+                <div class="page" id="page-document-parser">
+                    <div class="page-header">
+                        <h1>Document Parser</h1>
+                        <div class="page-actions">
+                            <button class="btn secondary" id="parser-history">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12,6 12,12 16,14"/>
+                                </svg>
+                                View History
+                            </button>
+                            <button class="btn primary" id="new-document">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2h8"/>
+                                    <polyline points="17,6 22,11 12,21 7,21 7,16"/>
+                                </svg>
+                                Parse Document
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Parser Stats -->
+                    <div class="parser-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i data-feather="file-text"></i></div>
+                            <div class="stat-content">
+                                <div class="stat-value">0</div>
+                                <div class="stat-label">Documents Processed</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i data-feather="zap"></i></div>
+                            <div class="stat-content">
+                                <div class="stat-value">-- sec</div>
+                                <div class="stat-label">Avg. Processing Time</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i data-feather="target"></i></div>
+                            <div class="stat-content">
+                                <div class="stat-value">--%</div>
+                                <div class="stat-label">Extraction Accuracy</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Document Upload Area -->
+                    <div class="document-upload-section">
+                        <div class="upload-container">
+                            <div class="upload-area" id="document-upload-area">
+                                <div class="upload-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="17,8 12,3 7,8"/>
+                                        <line x1="12" y1="3" x2="12" y2="15"/>
+                                    </svg>
+                                </div>
+                                <h3>Drop your tender documents here</h3>
+                                <p>or <button class="btn-link">browse files</button> to upload</p>
+                                <div class="supported-formats">
+                                    <small>Supports: PDF, DOC, DOCX, TXT (Max 50MB)</small>
+                                </div>
+                            </div>
+
+                            <div class="parsing-options">
+                                <h4>Parsing Options</h4>
+                                <div class="option-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" checked>
+                                        <span>Extract key tender information</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" checked>
+                                        <span>Identify requirements and criteria</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" checked>
+                                        <span>Find deadlines and milestones</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox">
+                                        <span>Generate summary report</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Parsing Results -->
+                    <div class="recent-results">
+                        <div class="section-header">
+                            <h3>Recent Parsing Results</h3>
+                            <button class="btn-link">View All</button>
+                        </div>
+                        <div class="empty-results">
+                            <div class="empty-icon"><i data-feather="clipboard"></i></div>
+                            <p>No documents parsed yet</p>
+                            <small>Upload your first tender document to see parsing results here</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web Scraper Page -->
+                <div class="page" id="page-web-scraper">
+                    <div class="page-header">
+                        <h1>Web Scraper</h1>
+                        <div class="page-actions">
+                            <button class="btn secondary" id="scraper-settings">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M12 1v6m0 6v6"/>
+                                </svg>
+                                Settings
+                            </button>
+                            <button class="btn primary" id="add-source">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Add Source
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Scraper Overview -->
+                    <div class="scraper-overview">
+                        <div class="overview-card">
+                            <div class="overview-icon"><i data-feather="globe"></i></div>
+                            <div class="overview-content">
+                                <div class="overview-value">0</div>
+                                <div class="overview-label">Active Sources</div>
+                                <div class="overview-status">None configured</div>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="overview-icon"><i data-feather="refresh-cw"></i></div>
+                            <div class="overview-content">
+                                <div class="overview-value">0</div>
+                                <div class="overview-label">Tenders Found</div>
+                                <div class="overview-status">Last 24 hours</div>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="overview-icon"><i data-feather="clock"></i></div>
+                            <div class="overview-content">
+                                <div class="overview-value">--</div>
+                                <div class="overview-label">Next Scan</div>
+                                <div class="overview-status">Not scheduled</div>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="overview-icon"><i data-feather="check-circle"></i></div>
+                            <div class="overview-content">
+                                <div class="overview-value">--%</div>
+                                <div class="overview-label">Success Rate</div>
+                                <div class="overview-status">No data yet</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Source Management -->
+                    <div class="source-management">
+                        <div class="section-header">
+                            <h3>Monitoring Sources</h3>
+                            <div class="source-controls">
+                                <button class="btn secondary" id="import-sources">Import Sources</button>
+                                <button class="btn secondary" id="scan-all">Scan All Now</button>
+                            </div>
+                        </div>
+
+                        <div class="sources-grid">
+                            <!-- Empty State for Sources -->
+                            <div class="empty-sources">
+                                <div class="empty-icon"><i data-feather="globe"></i></div>
+                                <h4>No monitoring sources configured</h4>
+                                <p>Add tender websites and portals to automatically discover new opportunities</p>
+                                <div class="suggested-sources">
+                                    <h5>Popular Sources:</h5>
+                                    <div class="source-suggestions">
+                                        <button class="source-suggestion">
+                                            <div class="suggestion-icon">🇬🇧</div>
+                                            <div>
+                                                <strong>Contracts Finder</strong>
+                                                <small>UK Government tenders</small>
+                                            </div>
+                                        </button>
+                                        <button class="source-suggestion">
+                                            <div class="suggestion-icon">🇪🇺</div>
+                                            <div>
+                                                <strong>TED</strong>
+                                                <small>EU procurement notices</small>
+                                            </div>
+                                        </button>
+                                        <button class="source-suggestion">
+                                            <div class="suggestion-icon"><i data-feather="home"></i></div>
+                                            <div>
+                                                <strong>Custom Source</strong>
+                                                <small>Add your own website</small>
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+                                <button class="btn primary">Add Your First Source</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Discoveries -->
+                    <div class="recent-discoveries">
+                        <div class="section-header">
+                            <h3>Recent Discoveries</h3>
+                            <button class="btn-link">View All</button>
+                        </div>
+                        <div class="empty-discoveries">
+                            <div class="empty-icon"><i data-feather="search"></i></div>
+                            <p>No tender discoveries yet</p>
+                            <small>Configure monitoring sources to start discovering new opportunities automatically</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Company Profile Page -->
+                <div class="page" id="page-company-profile">
+                    <div class="page-header">
+                        <h1>Company Profile</h1>
+                        <div class="page-actions">
+                            <button class="btn secondary" id="export-profile">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7,10 12,15 17,10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                Export Profile
+                            </button>
+                            <button class="btn primary" id="edit-profile">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                                Edit Profile
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Profile Completion -->
+                    <div class="profile-completion">
+                        <div class="completion-header">
+                            <h3>Profile Completion</h3>
+                            <div class="completion-percentage">15%</div>
+                        </div>
+                        <div class="completion-bar">
+                            <div class="completion-fill" style="width: 15%;"></div>
+                        </div>
+                        <div class="completion-tasks">
+                            <div class="task completed">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20,6 9,17 4,12"/>
+                                </svg>
+                                <span>Basic company information</span>
+                            </div>
+                            <div class="task pending">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                </svg>
+                                <span>Add company capabilities</span>
+                            </div>
+                            <div class="task pending">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                </svg>
+                                <span>Upload certifications</span>
+                            </div>
+                            <div class="task pending">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                </svg>
+                                <span>Add project experience</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Sections -->
+                    <div class="profile-sections">
+                        <div class="profile-section">
+                            <div class="section-header">
+                                <h3>Company Information</h3>
+                                <button class="btn-link">Edit</button>
+                            </div>
+                            <div class="company-info">
+                                <div class="company-logo-placeholder">
+                                    <div class="logo-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="12" cy="7" r="4"/>
+                                        </svg>
+                                    </div>
+                                    <button class="btn secondary small">Upload Logo</button>
+                                </div>
+                                <div class="company-details">
+                                    <div class="detail-item">
+                                        <label>Company Name</label>
+                                        <div class="detail-value placeholder">Your Company Name</div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Industry</label>
+                                        <div class="detail-value placeholder">Select industry</div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Company Size</label>
+                                        <div class="detail-value placeholder">Number of employees</div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Registration Number</label>
+                                        <div class="detail-value placeholder">Company registration</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-section">
+                            <div class="section-header">
+                                <h3>Core Capabilities</h3>
+                                <button class="btn-link">Add Capability</button>
+                            </div>
+                            <div class="capabilities-grid">
+                                <div class="empty-capabilities">
+                                    <div class="empty-icon"><i data-feather="tool"></i></div>
+                                    <p>No capabilities defined</p>
+                                    <small>Add your core business capabilities to improve tender matching</small>
+                                    <button class="btn primary small">Add First Capability</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-section">
+                            <div class="section-header">
+                                <h3>Certifications & Accreditations</h3>
+                                <button class="btn-link">Add Certification</button>
+                            </div>
+                            <div class="certifications-list">
+                                <div class="empty-certifications">
+                                    <div class="empty-icon">🏆</div>
+                                    <p>No certifications added</p>
+                                    <small>Upload your company certifications and accreditations</small>
+                                    <button class="btn primary small">Add Certification</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-section">
+                            <div class="section-header">
+                                <h3>Project Experience</h3>
+                                <button class="btn-link">Add Project</button>
+                            </div>
+                            <div class="experience-timeline">
+                                <div class="empty-experience">
+                                    <div class="empty-icon"><i data-feather="clipboard"></i></div>
+                                    <p>No project experience recorded</p>
+                                    <small>Showcase your successful projects to strengthen tender applications</small>
+                                    <button class="btn primary small">Add Project</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-section">
+                            <div class="section-header">
+                                <h3>Financial Information</h3>
+                                <button class="btn-link">Update</button>
+                            </div>
+                            <div class="financial-info">
+                                <div class="financial-cards">
+                                    <div class="financial-card">
+                                        <div class="card-label">Annual Turnover</div>
+                                        <div class="card-value placeholder">Not specified</div>
+                                    </div>
+                                    <div class="financial-card">
+                                        <div class="card-label">Credit Rating</div>
+                                        <div class="card-value placeholder">Not provided</div>
+                                    </div>
+                                    <div class="financial-card">
+                                        <div class="card-label">Insurance Coverage</div>
+                                        <div class="card-value placeholder">Not specified</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-section">
+                            <div class="section-header">
+                                <h3>Tender Preferences</h3>
+                                <button class="btn-link">Configure</button>
+                            </div>
+                            <div class="preferences-grid">
+                                <div class="preference-item">
+                                    <label>Preferred Sectors</label>
+                                    <div class="preference-value">
+                                        <span class="placeholder">Select sectors of interest</span>
+                                        <button class="btn secondary small">Configure</button>
+                                    </div>
+                                </div>
+                                <div class="preference-item">
+                                    <label>Geographic Coverage</label>
+                                    <div class="preference-value">
+                                        <span class="placeholder">Define operational areas</span>
+                                        <button class="btn secondary small">Set Regions</button>
+                                    </div>
+                                </div>
+                                <div class="preference-item">
+                                    <label>Contract Value Range</label>
+                                    <div class="preference-value">
+                                        <span class="placeholder">£ Min - £ Max</span>
+                                        <button class="btn secondary small">Set Range</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Actions -->
+                    <div class="profile-actions">
+                        <div class="action-cards">
+                            <div class="action-card">
+                                <div class="action-icon"><i data-feather="bar-chart-2"></i></div>
+                                <div class="action-content">
+                                    <h4>Generate Profile Report</h4>
+                                    <p>Create a comprehensive company profile report for tender submissions</p>
+                                    <button class="btn secondary">Generate Report</button>
+                                </div>
+                            </div>
+                            <div class="action-card">
+                                <div class="action-icon"><i data-feather="refresh-cw"></i></div>
+                                <div class="action-content">
+                                    <h4>Import from LinkedIn</h4>
+                                    <p>Automatically populate company information from your LinkedIn company page</p>
+                                    <button class="btn secondary">Connect LinkedIn</button>
+                                </div>
+                            </div>
+                            <div class="action-card">
+                                <div class="action-icon">📤</div>
+                                <div class="action-content">
+                                    <h4>Export Profile Data</h4>
+                                    <p>Download your complete company profile in various formats</p>
+                                    <button class="btn secondary">Export Data</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Profile Page -->
+                <div class="page" id="page-profile">
+                    <div class="page-header">
+                        <h1>User Profile</h1>
+                        <div class="page-actions">
+                            <button class="btn secondary" id="export-profile">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7,10 12,15 17,10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                Export Profile
+                            </button>
+                            <button class="btn primary" id="edit-profile">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                                Edit Profile
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="profile-overview">
+                        <div class="profile-card enhanced">
+                            <div class="profile-header">
+                                <div class="profile-avatar-section">
+                                    <div class="large-avatar">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="12" cy="7" r="4"/>
+                                        </svg>
+                                        <div class="avatar-badge online"></div>
+                                    </div>
+                                    <button class="btn secondary small change-avatar">Change Avatar</button>
+                                </div>
+                                <div class="profile-info">
+                                    <h2>Professional User</h2>
+                                    <p class="role">Senior Tender Manager</p>
+                                    <p class="company">Example Company</p>
+                                    <div class="profile-stats">
+                                        <div class="stat-item">
+                                            <span class="stat-value">127</span>
+                                            <span class="stat-label">Tenders Managed</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-value">73%</span>
+                                            <span class="stat-label">Win Rate</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-value">£2.4M</span>
+                                            <span class="stat-label">Value Won</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-tabs">
+                            <div class="tab-header">
+                                <button class="tab-btn active" data-tab="personal">Personal Info</button>
+                                <button class="tab-btn" data-tab="preferences">Preferences</button>
+                                <button class="tab-btn" data-tab="security">Security</button>
+                                <button class="tab-btn" data-tab="activity">Activity Log</button>
+                                <button class="tab-btn" data-tab="performance">Performance</button>
+                            </div>
+
+                            <div class="tab-content">
+                                <div class="tab-panel active" id="tab-personal">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label>Full Name</label>
+                                            <input type="text" value="Professional User" class="form-input">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Email</label>
+                                            <input type="email" value="user@example.test" class="form-input">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Phone</label>
+                                            <input type="tel" value="+44 20 7946 0000" class="form-input">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Department</label>
+                                            <select class="form-input">
+                                                <option>Business Development</option>
+                                                <option>Sales</option>
+                                                <option>Operations</option>
+                                                <option>Management</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Job Title</label>
+                                            <input type="text" value="Senior Tender Manager" class="form-input">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Time Zone</label>
+                                            <select class="form-input">
+                                                <option>GMT (London)</option>
+                                                <option>CET (Berlin)</option>
+                                                <option>EST (New York)</option>
+                                                <option>PST (Los Angeles)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-panel" id="tab-preferences">
+                                    <div class="preference-sections">
+                                        <div class="preference-section">
+                                            <h4>Notification Preferences</h4>
+                                            <div class="preference-options">
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" checked>
+                                                    <span class="checkmark"></span>
+                                                    Email notifications for urgent deadlines
+                                                </label>
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" checked>
+                                                    <span class="checkmark"></span>
+                                                    SMS alerts for high-value opportunities
+                                                </label>
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox">
+                                                    <span class="checkmark"></span>
+                                                    Weekly performance summaries
+                                                </label>
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" checked>
+                                                    <span class="checkmark"></span>
+                                                    AI insights and recommendations
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="preference-section">
+                                            <h4>Dashboard Preferences</h4>
+                                            <div class="preference-options">
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" checked>
+                                                    <span class="checkmark"></span>
+                                                    Show pipeline forecast
+                                                </label>
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" checked>
+                                                    <span class="checkmark"></span>
+                                                    Display win rate trends
+                                                </label>
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox">
+                                                    <span class="checkmark"></span>
+                                                    Show recent activity feed
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-panel" id="tab-security">
+                                    <div class="security-sections">
+                                        <div class="security-section">
+                                            <h4>Password & Authentication</h4>
+                                            <div class="security-options">
+                                                <button class="btn secondary full-width">Change Password</button>
+                                                <div class="security-status">
+                                                    <div class="status-item">
+                                                        <span class="status-label">Two-Factor Authentication</span>
+                                                        <div class="status-toggle">
+                                                            <span class="status-value disabled">Disabled</span>
+                                                            <button class="btn primary small">Enable</button>
+                                                        </div>
+                                                    </div>
+                                                    <div class="status-item">
+                                                        <span class="status-label">Last Password Change</span>
+                                                        <span class="status-value">45 days ago</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="security-section">
+                                            <h4>Session Management</h4>
+                                            <div class="session-list">
+                                                <div class="session-item current">
+                                                    <div class="session-info">
+                                                        <div class="session-device">
+                                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; display: inline; margin-right: 8px;">
+                                                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                                                <line x1="8" y1="21" x2="16" y2="21"/>
+                                                                <line x1="12" y1="17" x2="12" y2="21"/>
+                                                            </svg>
+                                                            Current Session
+                                                        </div>
+                                                        <div class="session-details">Windows 11 • Chrome • London, UK</div>
+                                                        <div class="session-time">Active now</div>
+                                                    </div>
+                                                    <span class="session-badge current">Current</span>
+                                                </div>
+                                                <div class="session-item">
+                                                    <div class="session-info">
+                                                        <div class="session-device">
+                                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; display: inline; margin-right: 8px;">
+                                                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                                                                <path d="M12 18h.01"/>
+                                                            </svg>
+                                                            Mobile Device
+                                                        </div>
+                                                        <div class="session-details">iPhone • Safari • London, UK</div>
+                                                        <div class="session-time">2 hours ago</div>
+                                                    </div>
+                                                    <button class="btn danger small">Revoke</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-panel" id="tab-activity">
+                                    <div class="activity-feed">
+                                        <div class="activity-item">
+                                            <div class="activity-icon success">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M20 6L9 17l-5-5"/>
+                                                </svg>
+                                            </div>
+                                            <div class="activity-content">
+                                                <div class="activity-title">Tender Analysis Completed</div>
+                                                <div class="activity-description">NHS Healthcare IT Infrastructure - £450K</div>
+                                                <div class="activity-time">2 hours ago</div>
+                                            </div>
+                                        </div>
+                                        <div class="activity-item">
+                                            <div class="activity-icon info">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <line x1="18" y1="20" x2="18" y2="10"/>
+                                                    <line x1="12" y1="20" x2="12" y2="4"/>
+                                                    <line x1="6" y1="20" x2="6" y2="14"/>
+                                                </svg>
+                                            </div>
+                                            <div class="activity-content">
+                                                <div class="activity-title">Dashboard Report Generated</div>
+                                                <div class="activity-description">Weekly performance summary exported</div>
+                                                <div class="activity-time">1 day ago</div>
+                                            </div>
+                                        </div>
+                                        <div class="activity-item">
+                                            <div class="activity-icon warning">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                                    <line x1="12" y1="9" x2="12" y2="13"/>
+                                                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                                </svg>
+                                            </div>
+                                            <div class="activity-content">
+                                                <div class="activity-title">Deadline Alert Triggered</div>
+                                                <div class="activity-description">3 tenders require immediate attention</div>
+                                                <div class="activity-time">2 days ago</div>
+                                            </div>
+                                        </div>
+                                        <div class="activity-item">
+                                            <div class="activity-icon success">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                                </svg>
+                                            </div>
+                                            <div class="activity-content">
+                                                <div class="activity-title">Bid Submitted Successfully</div>
+                                                <div class="activity-description">Manchester City Council - Smart Traffic System</div>
+                                                <div class="activity-time">3 days ago</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-panel" id="tab-performance">
+                                    <div class="performance-metrics">
+                                        <div class="metrics-grid">
+                                            <div class="metric-card">
+                                                <div class="metric-header">
+                                                    <h4>Success Rate</h4>
+                                                    <div class="metric-trend up">↗ +5%</div>
+                                                </div>
+                                                <div class="metric-value">73%</div>
+                                                <div class="metric-subtitle">Last 6 months</div>
+                                            </div>
+                                            <div class="metric-card">
+                                                <div class="metric-header">
+                                                    <h4>Avg Response Time</h4>
+                                                    <div class="metric-trend down">↘ -12min</div>
+                                                </div>
+                                                <div class="metric-value">2.3 hrs</div>
+                                                <div class="metric-subtitle">Analysis to submission</div>
+                                            </div>
+                                            <div class="metric-card">
+                                                <div class="metric-header">
+                                                    <h4>Revenue Generated</h4>
+                                                    <div class="metric-trend up">↗ +£340K</div>
+                                                </div>
+                                                <div class="metric-value">£2.4M</div>
+                                                <div class="metric-subtitle">Won contracts this year</div>
+                                            </div>
+                                            <div class="metric-card">
+                                                <div class="metric-header">
+                                                    <h4>AI Accuracy</h4>
+                                                    <div class="metric-trend up">↗ +3%</div>
+                                                </div>
+                                                <div class="metric-value">94%</div>
+                                                <div class="metric-subtitle">Prediction accuracy</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="performance-charts">
+                                            <div class="chart-card">
+                                                <h4>Monthly Performance Trend</h4>
+                                                <div class="chart-placeholder">
+                                                    <canvas id="performance-trend-chart" width="400" height="200"></canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Page (condensed version) -->
+                <div class="page" id="page-settings">
+                    <div class="page-header">
+                        <h1>Settings</h1>
+                        <div class="page-actions">
+                            <button class="btn secondary">Reset to Defaults</button>
+                            <button class="btn primary">Save Changes</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <div class="setting-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="5"/>
+                                    <path d="M12 1v6m0 6v6"/>
+                                    <path d="m15.14 7.14-4.28 4.28"/>
+                                    <path d="m9.86 16.86 4.28-4.28"/>
+                                </svg>
+                            </div>
+                            <h3>Appearance</h3>
+                            <p>Customize theme, layout and visual preferences</p>
+                            <div class="setting-preview">
+                                <label class="radio-option">
+                                    <input type="radio" name="theme" checked>
+                                    <span>Light Theme</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="theme">
+                                    <span>Dark Theme</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                                </svg>
+                            </div>
+                            <h3>Notifications</h3>
+                            <p>Configure alerts and notification preferences</p>
+                            <div class="setting-toggles">
+                                <label class="toggle-option">
+                                    <input type="checkbox" checked>
+                                    <span>Email alerts</span>
+                                </label>
+                                <label class="toggle-option">
+                                    <input type="checkbox" checked>
+                                    <span>Deadline warnings</span>
+                                </label>
+                                <label class="toggle-option">
+                                    <input type="checkbox">
+                                    <span>Weekly reports</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <h3>AI Assistant</h3>
+                            <p>Configure AI model and analysis preferences</p>
+                            <div class="setting-controls">
+                                <label>AI Model</label>
+                                <select class="form-input">
+                                    <option>GPT-4 (Recommended)</option>
+                                    <option>GPT-3.5</option>
+                                    <option>Claude</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                                </svg>
+                            </div>
+                            <h3>Integrations</h3>
+                            <p>Connect with external services and tools</p>
+                            <div class="integration-status">
+                                <div class="integration-item">
+                                    <span>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; display: inline; margin-right: 8px;">
+                                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                            <polyline points="22,6 12,13 2,6"/>
+                                        </svg>
+                                        Gmail
+                                    </span>
+                                    <span class="status connected">Connected</span>
+                                </div>
+                                <div class="integration-item">
+                                    <span>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; display: inline; margin-right: 8px;">
+                                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                            <line x1="8" y1="21" x2="16" y2="21"/>
+                                            <line x1="12" y1="17" x2="12" y2="21"/>
+                                        </svg>
+                                        Office 365
+                                    </span>
+                                    <span class="status disconnected">Not Connected</span>
+                                </div>
+                                <div class="integration-item">
+                                    <span>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; display: inline; margin-right: 8px;">
+                                            <line x1="18" y1="20" x2="18" y2="10"/>
+                                            <line x1="12" y1="20" x2="12" y2="4"/>
+                                            <line x1="6" y1="20" x2="6" y2="14"/>
+                                        </svg>
+                                        PowerBI
+                                    </span>
+                                    <span class="status connected">Connected</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                    <circle cx="12" cy="16" r="1"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                            </div>
+                            <h3>Security</h3>
+                            <p>Manage account security and authentication</p>
+                            <div class="security-actions">
+                                <button class="btn secondary small">Change Password</button>
+                                <button class="btn primary small">Enable 2FA</button>
+                                <button class="btn secondary small">View Sessions</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10,9 9,9 8,9"/>
+                                </svg>
+                            </div>
+                            <h3>Data & Privacy</h3>
+                            <p>Control data usage and privacy settings</p>
+                            <div class="data-actions">
+                                <button class="btn secondary small">Export Data</button>
+                                <button class="btn secondary small">Privacy Settings</button>
+                                <button class="btn danger small">Delete Account</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Page -->
+                <div class="page" id="page-notifications">
+                    <div class="page-header">
+                        <h1>Notifications</h1>
+                        <div class="page-actions">
+                            <button class="btn secondary" id="mark-all-read">Mark All Read</button>
+                            <button class="btn primary" id="notification-settings">Settings</button>
+                        </div>
+                    </div>
+
+                    <div class="notifications-layout">
+                        <div class="notification-filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="unread">Unread <span class="badge">3</span></button>
+                            <button class="filter-btn" data-filter="urgent">Urgent</button>
+                            <button class="filter-btn" data-filter="today">Today</button>
+                        </div>
+
+                        <div class="notifications-feed">
+                            <div class="notification-item unread urgent">
+                                <div class="notification-icon urgent">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                        <line x1="12" y1="9" x2="12" y2="13"/>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                    </svg>
+                                </div>
+                                <div class="notification-content">
+                                    <div class="notification-header">
+                                        <h4>Urgent: Tender Deadline in 24 Hours</h4>
+                                        <span class="notification-time">2 hours ago</span>
+                                    </div>
+                                    <p>NHS Healthcare IT Infrastructure tender requires immediate attention. Submission deadline: Tomorrow 5:00 PM</p>
+                                    <div class="notification-actions">
+                                        <button class="btn primary small">Review Tender</button>
+                                        <button class="btn secondary small">Snooze</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="notification-item unread">
+                                <div class="notification-icon success">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                </div>
+                                <div class="notification-content">
+                                    <div class="notification-header">
+                                        <h4>New High-Value Opportunity Detected</h4>
+                                        <span class="notification-time">4 hours ago</span>
+                                    </div>
+                                    <p>AI has identified a £1.2M smart city project matching your capabilities. Confidence score: 94%</p>
+                                    <div class="notification-actions">
+                                        <button class="btn primary small">Analyze Opportunity</button>
+                                        <button class="btn secondary small">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="notification-item unread">
+                                <div class="notification-icon info">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="20" x2="18" y2="10"/>
+                                        <line x1="12" y1="20" x2="12" y2="4"/>
+                                        <line x1="6" y1="20" x2="6" y2="14"/>
+                                    </svg>
+                                </div>
+                                <div class="notification-content">
+                                    <div class="notification-header">
+                                        <h4>Weekly Performance Report Ready</h4>
+                                        <span class="notification-time">1 day ago</span>
+                                    </div>
+                                    <p>Your weekly tender performance summary is now available. Win rate improved by 5% this week.</p>
+                                    <div class="notification-actions">
+                                        <button class="btn primary small">View Report</button>
+                                        <button class="btn secondary small">Download PDF</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="notification-item read">
+                                <div class="notification-icon success">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20 6L9 17l-5-5"/>
+                                    </svg>
+                                </div>
+                                <div class="notification-content">
+                                    <div class="notification-header">
+                                        <h4>Bid Submitted Successfully</h4>
+                                        <span class="notification-time">2 days ago</span>
+                                    </div>
+                                    <p>Manchester City Council Smart Traffic Management System bid has been submitted successfully.</p>
+                                </div>
+                            </div>
+
+                            <div class="notification-item read">
+                                <div class="notification-icon warning">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                        <line x1="12" y1="9" x2="12" y2="13"/>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                    </svg>
+                                </div>
+                                <div class="notification-content">
+                                    <div class="notification-header">
+                                        <h4>Document Verification Required</h4>
+                                        <span class="notification-time">3 days ago</span>
+                                    </div>
+                                    <p>ISO 27001 certificate expires in 30 days. Please upload updated certification.</p>
+                                    <div class="notification-actions">
+                                        <button class="btn primary small">Upload Document</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="notification-item read">
+                                <div class="notification-icon info">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                </div>
+                                <div class="notification-content">
+                                    <div class="notification-header">
+                                        <h4>AI Model Updated</h4>
+                                        <span class="notification-time">1 week ago</span>
+                                    </div>
+                                    <p>TenderPipeline AI has been updated to GPT-4 Turbo for improved analysis accuracy.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Sidebar (Context-sensitive) -->
+            <aside class="sidebar right-sidebar" id="right-sidebar">
+                <div class="sidebar-header">
+                    <h3>Quick Actions</h3>
+                </div>
+                
+                <div class="sidebar-content">
+                    <!-- Quick Add Form -->
+                    <div class="sidebar-section">
+                        <h4>Quick Add Tender</h4>
+                        <div class="quick-add-form">
+                            <div class="form-group">
+                                <label>Method</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="add-method" value="url" checked> URL</label>
+                                    <label><input type="radio" name="add-method" value="upload"> Upload</label>
+                                    <label><input type="radio" name="add-method" value="manual"> Manual</label>
+                                </div>
+                            </div>
+                            <div class="form-group" id="url-input-group">
+                                <input type="url" placeholder="Paste tender URL..." class="form-input">
+                                <button type="button" class="btn primary full-width">Analyze URL</button>
+                            </div>
+                            <div class="form-group" id="upload-input-group">
+                                <div class="file-upload">
+                                    <input type="file" id="file-input" accept=".pdf,.doc,.docx">
+                                    <label for="file-input">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                            <polyline points="17,8 12,3 7,8"/>
+                                            <line x1="12" y1="3" x2="12" y2="15"/>
+                                        </svg>
+                                        Drop file or click to upload
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group" id="manual-input-group">
+                                <div class="info-text"><small>Click "Add Manually" button to continue</small>
+                                </div>
+                                <button type="button" class="btn secondary full-width">Add Manually</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Assistant Panel -->
+                    <div class="sidebar-section">
+                        <h4>AI Assistant</h4>
+                        <div class="ai-chat">
+                            <div class="chat-messages" id="ai-chat-messages">
+                                <div class="message ai">
+                                    <div class="message-content">
+                                        Hi! I'm your AI assistant. I can help you analyze tenders, provide insights, and answer questions about your pipeline.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" placeholder="Ask me anything..." class="form-input">
+                                <button class="btn primary">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="22" y1="2" x2="11" y2="13"/>
+                                        <polygon points="22,2 15,22 11,13 2,9 22,2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Updates -->
+                    <div class="sidebar-section">
+                        <h4>Recent Updates</h4>
+                        <div class="update-list" id="recent-updates">
+                            <!-- Updates will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Modals and Overlays -->
+    <div id="modal-overlay" class="modal-overlay"></div>
+
+    <!-- Feather Icons -->
+    <script src="/vendor/feather.min.js"></script>
+
+    <!-- JavaScript Modules -->
+    <script type="module" src="js/main.js"></script>
+    
+    <!-- Initialize Feather Icons -->
+    <script>
+        // Initialize feather icons after all content is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+        });
+    </script>
+</body>
+</html>

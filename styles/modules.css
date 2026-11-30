@@ -1,0 +1,1012 @@
+/* ==========================================
+   CONSOLE TENDERPIPELINE - MODULE STYLES
+   Module-specific styling for specialized components
+   ========================================== */
+
+/* ==========================================
+   TENDER TABLE MODULE
+   ========================================== */
+
+.tender-table-container {
+    background: var(--bg-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-primary);
+    overflow: hidden;
+}
+
+.table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-6);
+    border-bottom: 1px solid var(--border-primary);
+    background: var(--gray-50);
+}
+
+.table-title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.table-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.table-search {
+    position: relative;
+}
+
+.table-search input {
+    padding: var(--space-2) var(--space-3);
+    padding-left: var(--space-8);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    min-width: 250px;
+}
+
+.table-search svg {
+    position: absolute;
+    left: var(--space-2);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1rem;
+    height: 1rem;
+    color: var(--text-tertiary);
+}
+
+.table-filters {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.filter-select {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.tender-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+}
+
+.tender-table th {
+    background: var(--gray-100);
+    padding: var(--space-4);
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-primary);
+    white-space: nowrap;
+}
+
+.tender-table th.sortable {
+    cursor: pointer;
+    user-select: none;
+    transition: background var(--transition-fast);
+}
+
+.tender-table th.sortable:hover {
+    background: var(--gray-200);
+}
+
+.tender-table td {
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--border-primary);
+    vertical-align: top;
+}
+
+.tender-table tr:hover {
+    background: var(--primary-50);
+}
+
+/* Table Cell Specific Styles */
+.cell-actions {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.action-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: var(--space-1);
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.action-icon:hover {
+    background: var(--gray-100);
+    color: var(--text-primary);
+}
+
+.action-icon.edit:hover {
+    background: var(--primary-100);
+    color: var(--primary-600);
+}
+
+.action-icon.delete:hover {
+    background: var(--error-100);
+    color: var(--error-600);
+}
+
+.tender-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    max-width: 300px;
+    line-height: var(--leading-normal);
+}
+
+.tender-buyer {
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+}
+
+.sector-tag {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    background: var(--info-100);
+    color: var(--info-700);
+    border-radius: var(--radius-md);
+    font-size: var(--text-xs);
+    font-weight: 500;
+}
+
+.deadline-cell {
+    color: var(--text-primary);
+}
+
+.deadline-urgent {
+    color: var(--error-600);
+    font-weight: 600;
+}
+
+.deadline-warning {
+    color: var(--warning-600);
+    font-weight: 600;
+}
+
+.days-left {
+    font-weight: 600;
+}
+
+.days-left.urgent {
+    color: var(--error-600);
+}
+
+.days-left.warning {
+    color: var(--warning-600);
+}
+
+.days-left.normal {
+    color: var(--success-600);
+}
+
+.value-cell {
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: right;
+}
+
+.stage-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.stage-badge.open {
+    background: var(--success-100);
+    color: var(--success-700);
+}
+
+.stage-badge.evaluation {
+    background: var(--warning-100);
+    color: var(--warning-700);
+}
+
+.stage-badge.submitted {
+    background: var(--primary-100);
+    color: var(--primary-700);
+}
+
+.stage-badge.won {
+    background: var(--success-200);
+    color: var(--success-800);
+}
+
+.stage-badge.lost {
+    background: var(--error-100);
+    color: var(--error-700);
+}
+
+.stage-badge.closed {
+    background: var(--gray-100);
+    color: var(--gray-700);
+}
+
+.decision-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: 600;
+}
+
+.decision-badge.go {
+    background: var(--success-100);
+    color: var(--success-700);
+}
+
+.decision-badge.no-go {
+    background: var(--error-100);
+    color: var(--error-700);
+}
+
+.decision-badge.review {
+    background: var(--warning-100);
+    color: var(--warning-700);
+}
+
+.probability-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.probability-progress {
+    width: 60px;
+    height: 8px;
+    background: var(--gray-200);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.probability-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width var(--transition-normal);
+}
+
+.probability-fill.high {
+    background: var(--success-500);
+}
+
+.probability-fill.medium {
+    background: var(--warning-500);
+}
+
+.probability-fill.low {
+    background: var(--error-500);
+}
+
+.probability-text {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    min-width: 30px;
+}
+
+/* ==========================================
+   PIPELINE KANBAN MODULE
+   ========================================== */
+
+.pipeline-board {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    padding: var(--space-4);
+    min-height: 600px;
+}
+
+.pipeline-column {
+    background: var(--gray-100);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    min-width: 300px;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+}
+
+.column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 2px solid var(--border-primary);
+}
+
+.column-title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.column-count {
+    background: var(--primary-600);
+    color: var(--text-inverse);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    min-width: 1.5rem;
+    text-align: center;
+}
+
+.pipeline-cards {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    overflow-y: auto;
+}
+
+.pipeline-card {
+    background: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-primary);
+    cursor: grab;
+    transition: all var(--transition-fast);
+}
+
+.pipeline-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.pipeline-card.dragging {
+    opacity: 0.5;
+    transform: rotate(5deg);
+    cursor: grabbing;
+}
+
+.card-header-pipeline {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+}
+
+.card-title-pipeline {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: var(--leading-tight);
+    flex: 1;
+    margin-right: var(--space-2);
+}
+
+.card-value {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--primary-600);
+    white-space: nowrap;
+}
+
+.card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+}
+
+.card-buyer {
+    font-weight: 500;
+}
+
+.card-deadline {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.card-deadline.urgent {
+    color: var(--error-600);
+    font-weight: 600;
+}
+
+.card-deadline.warning {
+    color: var(--warning-600);
+    font-weight: 600;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-primary);
+}
+
+.card-progress {
+    flex: 1;
+    margin-right: var(--space-3);
+}
+
+.progress-label {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    margin-bottom: var(--space-1);
+}
+
+.progress-bar-pipeline {
+    height: 4px;
+    background: var(--gray-200);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary-500);
+    border-radius: var(--radius-full);
+    transition: width var(--transition-normal);
+}
+
+.card-actions-pipeline {
+    display: flex;
+    gap: var(--space-1);
+}
+
+.card-action-btn {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-tertiary);
+    transition: all var(--transition-fast);
+}
+
+.card-action-btn:hover {
+    background: var(--gray-100);
+    color: var(--text-primary);
+}
+
+.card-action-btn svg {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+/* ==========================================
+   CALENDAR MODULE
+   ========================================== */
+
+.calendar-container {
+    background: var(--bg-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-primary);
+    overflow: hidden;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: between;
+    padding: var(--space-6);
+    border-bottom: 1px solid var(--border-primary);
+    background: var(--gray-50);
+}
+
+.calendar-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.calendar-nav button {
+    background: none;
+    border: none;
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.calendar-nav button:hover {
+    background: var(--gray-100);
+    color: var(--text-primary);
+}
+
+.calendar-title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    min-width: 200px;
+    text-align: center;
+}
+
+.calendar-view-options {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.view-btn {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-primary);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.view-btn.active {
+    background: var(--primary-600);
+    color: var(--text-inverse);
+    border-color: var(--primary-600);
+}
+
+.view-btn:hover:not(.active) {
+    background: var(--gray-100);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-top: 1px solid var(--border-primary);
+}
+
+.calendar-day-header {
+    padding: var(--space-3);
+    text-align: center;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.calendar-day {
+    min-height: 120px;
+    padding: var(--space-2);
+    border-right: 1px solid var(--border-primary);
+    border-bottom: 1px solid var(--border-primary);
+    background: var(--bg-primary);
+    position: relative;
+}
+
+.calendar-day.other-month {
+    background: var(--gray-50);
+    color: var(--text-tertiary);
+}
+
+.calendar-day.today {
+    background: var(--primary-50);
+}
+
+.day-number {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.calendar-day.today .day-number {
+    color: var(--primary-600);
+}
+
+.day-events {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.calendar-event {
+    font-size: var(--text-xs);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--primary-100);
+    color: var(--primary-700);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.calendar-event:hover {
+    background: var(--primary-200);
+}
+
+.calendar-event.deadline {
+    background: var(--error-100);
+    color: var(--error-700);
+}
+
+.calendar-event.deadline:hover {
+    background: var(--error-200);
+}
+
+.calendar-event.milestone {
+    background: var(--success-100);
+    color: var(--success-700);
+}
+
+.calendar-event.milestone:hover {
+    background: var(--success-200);
+}
+
+/* ==========================================
+   ANALYTICS MODULE
+   ========================================== */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: var(--space-6);
+}
+
+.analytics-card {
+    background: var(--bg-primary);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-primary);
+}
+
+.analytics-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.analytics-title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.analytics-period {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    background: var(--gray-100);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+}
+
+.metric-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.metric-row:last-child {
+    border-bottom: none;
+}
+
+.metric-label {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.metric-value {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.metric-change {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    margin-left: var(--space-2);
+}
+
+.metric-change.positive {
+    color: var(--success-600);
+}
+
+.metric-change.negative {
+    color: var(--error-600);
+}
+
+.metric-change.neutral {
+    color: var(--text-secondary);
+}
+
+/* ==========================================
+   DOCUMENT PARSER MODULE
+   ========================================== */
+
+.parser-container {
+    background: var(--bg-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-primary);
+    padding: var(--space-6);
+}
+
+.parser-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-primary);
+    margin-bottom: var(--space-6);
+}
+
+.parser-tab {
+    padding: var(--space-3) var(--space-4);
+    border: none;
+    background: none;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all var(--transition-fast);
+}
+
+.parser-tab.active {
+    color: var(--primary-600);
+    border-bottom-color: var(--primary-600);
+}
+
+.parser-tab:hover:not(.active) {
+    color: var(--text-primary);
+}
+
+.parser-content {
+    display: none;
+}
+
+.parser-content.active {
+    display: block;
+}
+
+.upload-zone {
+    border: 2px dashed var(--border-secondary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-12);
+    text-align: center;
+    background: var(--gray-50);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.upload-zone:hover {
+    border-color: var(--primary-400);
+    background: var(--primary-50);
+}
+
+.upload-zone.dragover {
+    border-color: var(--primary-500);
+    background: var(--primary-100);
+}
+
+.upload-icon {
+    width: 3rem;
+    height: 3rem;
+    color: var(--text-tertiary);
+    margin: 0 auto var(--space-4);
+}
+
+.upload-zone:hover .upload-icon {
+    color: var(--primary-600);
+}
+
+.upload-text {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.upload-subtext {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
+}
+
+.file-types {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+}
+
+.parsing-progress {
+    display: none;
+    text-align: center;
+    padding: var(--space-8);
+}
+
+.parsing-progress.active {
+    display: block;
+}
+
+.progress-spinner {
+    width: 2rem;
+    height: 2rem;
+    border: 3px solid var(--gray-200);
+    border-top: 3px solid var(--primary-500);
+    border-radius: var(--radius-full);
+    animation: spin 1s linear infinite;
+    margin: 0 auto var(--space-4);
+}
+
+.progress-text {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.progress-subtext {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+}
+
+.parsing-results {
+    display: none;
+}
+
+.parsing-results.active {
+    display: block;
+}
+
+.results-summary {
+    background: var(--success-50);
+    border: 1px solid var(--success-200);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.results-title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--success-800);
+    margin-bottom: var(--space-2);
+}
+
+.results-meta {
+    display: flex;
+    gap: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--success-700);
+}
+
+.extracted-data {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-4);
+}
+
+.data-section {
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+}
+
+.data-section-title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border-primary);
+    padding-bottom: var(--space-2);
+}
+
+.data-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.data-item:last-child {
+    border-bottom: none;
+}
+
+.data-label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+    min-width: 120px;
+}
+
+.data-value {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    text-align: right;
+    flex: 1;
+}
+
+/* ==========================================
+   RESPONSIVE MODULE ADJUSTMENTS
+   ========================================== */
+
+@media (max-width: 1024px) {
+    .pipeline-board {
+        flex-direction: column;
+        gap: var(--space-6);
+    }
+    
+    .pipeline-column {
+        min-width: auto;
+        max-width: none;
+    }
+    
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .extracted-data {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .table-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+    }
+    
+    .table-controls {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+    
+    .table-search input {
+        min-width: 200px;
+        flex: 1;
+    }
+    
+    .tender-table {
+        font-size: var(--text-xs);
+    }
+    
+    .tender-table th,
+    .tender-table td {
+        padding: var(--space-2);
+    }
+    
+    .calendar-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .calendar-day {
+        min-height: 80px;
+    }
+    
+    .parser-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .upload-zone {
+        padding: var(--space-8);
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "console-tenderpipeline",
+  "version": "3.0.0",
+  "description": "A mock tender management dashboard with sample data.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "author": "AbdulRafay Moeen",
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/playfair-display": "5.3.0",
+    "express": "5.3.0",
+    "feather-icons": "4.29.2"
+  }
+}
